@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="author" content="Monica">
+    <meta name="description" content="Proyecto individual de Frontend utilizando la API de Rick & Morty y Tailwind CSS">
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+    content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="https://rickandmortyapi.com/icons/icon-48x48.png">
+    <title>Rick & Morty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#1e3a8a',
+                        'brand-accent': '#3b82f6',
+                        'brand-bg': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-bg font-sans text-gray-800 overflow-x-hidden">
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-brand-dark text-white transform -translate-x-full transition-transform duration-300 md:translate-x-0 shadow-2xl flex flex-col">
+        <div class="p-6">
+            <h2 class="text-2xl font-black text-brand-accent mb-1 tracking-tighter">RICK & MORTY</h2>
+            <p class="text-[10px] text-blue-200 uppercase tracking-widest mb-10 opacity-70 font-bold"></p>
+            
+            <nav class="space-y-4">
+                <button id="btn-personajes" class="w-full text-left py-3 px-4 rounded-xl transition-all hover:bg-brand-accent/20 flex items-center gap-3"> 
+                    <span>👤</span> Personajes
+                </button>
+                <button id="btn-episodios" class="w-full text-left py-3 px-4 rounded-xl transition-all hover:bg-brand-accent/20 flex items-center gap-3"> 
+                    <span>🎬</span> Episodios
+                </button>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="md:ml-64 min-h-screen flex flex-col">
+        <header class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4">
+            <div class="flex items-center justify-between max-w-7xl mx-auto">
+                <div class="flex items-center gap-4">
+                    <button id="menuBtn" class="md:hidden p-2 bg-brand-dark text-white rounded-lg active:scale-90 transition-transform">☰</button>
+                    <h1 id="titulo-principal" class="text-xl md:text-2xl font-black text-brand-dark uppercase italic tracking-tighter">
+                        Rick <span class="text-brand-accent">&</span> Morty
+                    </h1>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 bg-green-50 px-3 py-1 rounded-full border border-green-100">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-[10px] font-bold text-green-700 uppercase">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-6 lg:p-10 flex-1">
+            <div id="contenedor-barra" class="mb-8 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center transition-all duration-700">
+                <h4 class="mb-4 text-xs font-black text-brand-dark uppercase tracking-tighter italic">Sincronizando Multiverso...</h4>
+                <div class="w-full bg-gray-100 rounded-full h-5 p-1">
+                    <div id="barra-progreso" class="bg-brand-accent h-full w-0 rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+                </div>
+                <div class="flex justify-between mt-2">
+                    <p id="estado-carga" class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Iniciando...</p>
+                    <p id="texto-porcentaje" class="text-[10px] text-brand-accent font-bold">0%</p>
+                </div>
+            </div>
+
+            <div id="grid-personajes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                </div>
+        </div>
+
+        <footer class="p-8 bg-white border-t border-gray-100">
+            <p class="text-gray-400 text-[11px] italic"> Mi estrategia fue usar un enfoque híbrido. Usé Grid como los "cimientos" de la casa para que todas las tarjetas de la API estuvieran perfectamente cuadradas y alineadas en columnas. Pero para lo que hay "dentro de las habitaciones" (como el menú o el contenido del modal), usé Flexbox, porque es mucho más elástico para alinear textos con iconos y botones sin que nada se rompa</p<>
+        </footer>
+    </main>
+        <div id="modal-detalle" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+    
+    <div class="flex items-center justify-center min-h-screen">
+        
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transition-all border border-gray-100">
+            <div id="modal-content">
+                </div>
+            
+            <div class="p-5 bg-gray-50 text-right border-t">
+                <button onclick="cerrarModal()" class="px-8 py-2.5 bg-brand-dark text-white rounded-xl font-bold hover:bg-brand-accent transition-colors shadow-lg active:scale-95">
+                    Cerrar Archivo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
